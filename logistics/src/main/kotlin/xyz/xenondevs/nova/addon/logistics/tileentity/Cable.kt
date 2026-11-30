@@ -139,11 +139,8 @@ abstract class AbstractCable(
         isValid = false
     }
     
-    override fun getDrops(includeSelf: Boolean): List<ItemStack> {
-        if (!includeSelf)
-            return []
-        return [unfacaded.get().itemType.createItemStack()]
-    }
+    override fun getBlockDrops(ctx: Context<BlockBreak>): List<ItemStack> =
+        [unfacaded.get().itemType.createItemStack()]
     
     override fun handleTick() = Unit
     
@@ -416,12 +413,9 @@ abstract class FacadedCable(
     data
 ) {
     
-    override fun getDrops(includeSelf: Boolean): List<ItemStack> {
-        if (!includeSelf)
-            return []
-        
+    override fun getBlockDrops(ctx: Context<BlockBreak>): List<ItemStack> {
         val facadeStack = Items.CABLE_FACADES[blockState[BlockStateProperties.FACADE]]!!.get().createItemStack()
-        return super.getDrops(includeSelf) + facadeStack
+        return super.getBlockDrops(ctx) + facadeStack
     }
     
 }

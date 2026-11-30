@@ -1,5 +1,6 @@
 package xyz.xenondevs.nova.addon.machines.block
 
+import org.bukkit.block.Block
 import xyz.xenondevs.nova.addon.machines.registry.BlockStateProperties
 import xyz.xenondevs.nova.addon.machines.registry.Blocks
 import xyz.xenondevs.nova.addon.machines.registry.ContextParamTypes
@@ -9,9 +10,8 @@ import xyz.xenondevs.nova.context.intention.BlockPlace
 import xyz.xenondevs.nova.integration.protection.ProtectionManager
 import xyz.xenondevs.nova.registry.tags.BlockTypeTags
 import xyz.xenondevs.nova.util.BlockUtils
-import org.bukkit.block.Block
-import xyz.xenondevs.nova.world.block.behavior.BlockBehavior
 import xyz.xenondevs.nova.world.block.NovaBlockState
+import xyz.xenondevs.nova.world.block.behavior.BlockBehavior
 import xyz.xenondevs.nova.world.block.blockType
 import xyz.xenondevs.nova.world.block.novaBlockState
 
@@ -51,8 +51,16 @@ object WindTurbineBehavior : BlockBehavior {
             return
         
         for (i in 1..3) {
-            val sectionCtx = ctx.toBuilder()
+            val sectionCtx = Context.intention(BlockBreak)
                 .param(BlockBreak.BLOCK, block.getRelative(0, i, 0))
+                .param(BlockBreak.SOURCE_ENTITY, ctx[BlockBreak.SOURCE_ENTITY])
+                .param(BlockBreak.SOURCE_TILE_ENTITY, ctx[BlockBreak.SOURCE_TILE_ENTITY])
+                .param(BlockBreak.SOURCE_LOCATION, ctx[BlockBreak.SOURCE_LOCATION])
+                .param(BlockBreak.TOOL_ITEM_STACK, ctx[BlockBreak.TOOL_ITEM_STACK])
+                .param(BlockBreak.HELD_ITEM_STACK, ctx[BlockBreak.HELD_ITEM_STACK])
+                .param(BlockBreak.BLOCK_DROPS, ctx[BlockBreak.BLOCK_DROPS])
+                .param(BlockBreak.BLOCK_STORAGE_DROPS, ctx[BlockBreak.BLOCK_STORAGE_DROPS])
+                .param(BlockBreak.BLOCK_BREAK_EFFECTS, ctx[BlockBreak.BLOCK_BREAK_EFFECTS])
                 .param(ContextParamTypes.WIND_TURBINE_RECURSIVE, true)
                 .build()
             BlockUtils.breakBlockNaturally(sectionCtx)

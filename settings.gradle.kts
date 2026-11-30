@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("libs") {
-            from("xyz.xenondevs.nova:catalog:0.25.0-alpha.9") // !! also update in buildSrc/settings.gradle.kts !!
+            from("xyz.xenondevs.nova:catalog:0.25.0-alpha.10") // !! also update in buildSrc/settings.gradle.kts !!
         }
     }
 }

@@ -7,6 +7,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput
 import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.World
+import org.bukkit.block.Block
 import org.bukkit.inventory.CookingRecipe
 import org.bukkit.inventory.ItemStack
 import xyz.xenondevs.cbf.Compound
@@ -26,7 +27,8 @@ import xyz.xenondevs.nova.addon.simpleupgrades.registry.UpgradeTypes
 import xyz.xenondevs.nova.addon.simpleupgrades.storedEnergyHolder
 import xyz.xenondevs.nova.addon.simpleupgrades.storedUpgradeHolder
 import xyz.xenondevs.nova.config.entry
-import xyz.xenondevs.nova.world.block.config
+import xyz.xenondevs.nova.context.Context
+import xyz.xenondevs.nova.context.intention.BlockBreak
 import xyz.xenondevs.nova.ui.menu.energyBar
 import xyz.xenondevs.nova.ui.menu.sideconfig.openSideConfigItem
 import xyz.xenondevs.nova.util.BlockSideSet
@@ -34,8 +36,8 @@ import xyz.xenondevs.nova.util.MINECRAFT_SERVER
 import xyz.xenondevs.nova.util.serverLevel
 import xyz.xenondevs.nova.util.spawnExpOrb
 import xyz.xenondevs.nova.util.unwrap
-import org.bukkit.block.Block
 import xyz.xenondevs.nova.world.block.NovaBlockState
+import xyz.xenondevs.nova.world.block.config
 import xyz.xenondevs.nova.world.block.tileentity.NetworkedTileEntity
 import xyz.xenondevs.nova.world.block.tileentity.TileEntityMenu
 import xyz.xenondevs.nova.world.block.tileentity.network.type.NetworkConnectionType.EXTRACT
@@ -129,7 +131,7 @@ class ElectricFurnace(pos: Block, blockState: NovaBlockState, data: Compound) : 
         } else event.isCancelled = true
     }
     
-    override fun getExp(): Int = experience.toInt()
+    override fun getExp(ctx: Context<BlockBreak>): Int = experience.toInt()
     
     override fun handleTick() {
         if (energyHolder.energy >= energyPerTick) {
