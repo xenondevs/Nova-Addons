@@ -36,7 +36,7 @@ class UpgradeHolder(
      * The [Inventories][VirtualInventory] representing the upgrade slots of all allowed upgrade types.
      */
     val inventories: Map<RegistryEntry.Nova<UpgradeType<*>>, VirtualInventory>
-        
+    
     init {
         val config = tileEntity.blockType.config
         
@@ -76,15 +76,15 @@ class UpgradeHolder(
             }
             
             // update maxStackSize, item type on reload
-            getLimitProvider(type).subscribe { limit ->
+            getLimitProvider(type).subscribeWeak(inv) { inv, limit ->
                 inv.setMaxStackSize(0, limit)
             }
-            type.subscribe { type ->
+            type.subscribeWeak(inv) { inv, type ->
                 inv.setItem(UpdateReason.SUPPRESSED, 0, type.item.createItemStack(inv.getItemAmount(0)))
             }
             
             // update item in inventory when level changes
-            getLevelProvider(type).subscribe { level ->
+            getLevelProvider(type).subscribeWeak(inv) { inv, level ->
                 inv.setItem(UpdateReason.SUPPRESSED, 0, type.get().item.createItemStack(level))
             }
             
@@ -101,7 +101,7 @@ class UpgradeHolder(
         valueLists[type] as Provider<List<T>>? ?: provider(emptyList())
     
     /**
-     * Gets a provider for the current upgrade value of the given [type], 
+     * Gets a provider for the current upgrade value of the given [type],
      * or of the default value of the given [type] if it is not allowed in this [UpgradeHolder].
      */
     @Suppress("UNCHECKED_CAST")
