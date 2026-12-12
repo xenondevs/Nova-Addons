@@ -2,7 +2,7 @@ plugins {
     id("addons.common-conventions")
 }
 
-version = "0.11.0-alpha.5"
+version = "0.12.0-alpha.1"
 
 dependencies {
     implementation(project(":simple-upgrades"))

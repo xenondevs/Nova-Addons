@@ -1,4 +1,4 @@
-version = "1.12.0-alpha.3"
+version = "1.13.0-alpha.1"
 
 plugins {
     id("addons.common-conventions")
