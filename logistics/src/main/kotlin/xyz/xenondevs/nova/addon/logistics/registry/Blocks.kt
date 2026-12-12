@@ -228,8 +228,8 @@ object Blocks {
             SoundGroup(
                 volume = 1f,
                 pitch = 1f,
-                placeSound = SoundEventKeys.ENTITY_ITEM_FRAME_ADD_ITEM.asString(),
-                breakSound = SoundEventKeys.ENTITY_ITEM_FRAME_ADD_ITEM.asString(),
+                placeSound = SoundEventKeys.ENTITY_ITEM_FRAME_ADD_ITEM.key().asString(),
+                breakSound = SoundEventKeys.ENTITY_ITEM_FRAME_ADD_ITEM.key().asString(),
                 stepSound = facadeSoundGroup.stepSound,
                 hitSound = facadeSoundGroup.hitSound,
                 fallSound = facadeSoundGroup.fallSound

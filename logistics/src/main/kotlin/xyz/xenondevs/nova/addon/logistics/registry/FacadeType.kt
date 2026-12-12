@@ -300,7 +300,7 @@ enum class FacadeType(val type: RegistryEntry.Paper<BlockType>, val soundGroup: 
     CHISELED_NETHER_BRICKS(BlockTypeEntries.CHISELED_NETHER_BRICKS, SoundGroup.NETHER_BRICKS),
     CRACKED_NETHER_BRICKS(BlockTypeEntries.CRACKED_NETHER_BRICKS, SoundGroup.NETHER_BRICKS),
     QUARTZ_BRICKS(BlockTypeEntries.QUARTZ_BRICKS, SoundGroup.STONE),
-    AMETHYST_BLOCK(BlockTypeEntries.AMETHYST_BLOCK, SoundGroup.AMETHYST),
+    AMETHYST_BLOCK(BlockTypeEntries.AMETHYST_BLOCK, SoundGroup.AMETHYST_BLOCK),
     TUFF(BlockTypeEntries.TUFF, SoundGroup.TUFF),
     POLISHED_TUFF(BlockTypeEntries.POLISHED_TUFF, SoundGroup.POLISHED_TUFF),
     CHISELED_TUFF(BlockTypeEntries.CHISELED_TUFF, SoundGroup.TUFF),

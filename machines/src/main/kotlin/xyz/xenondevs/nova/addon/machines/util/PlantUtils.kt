@@ -175,12 +175,16 @@ object PlantUtils {
         
         block.blockType = seed.itemType.blockType
         
-        if (playEffects) block.world.playSound(
-            block.location,
-            block.novaSoundGroup.placeSound,
-            1f,
-            Random.nextDouble(0.8, 0.95).toFloat()
-        )
+        if (playEffects) {
+            block.novaSoundGroup.placeSound?.let { placeSound ->
+                block.world.playSound(
+                    block.location,
+                    placeSound,
+                    1f,
+                    Random.nextDouble(0.8, 0.95).toFloat()
+                )
+            }
+        }
     }
     
     fun isHarvestable(block: Block): Boolean {

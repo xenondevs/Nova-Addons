@@ -126,12 +126,14 @@ class Pump(pos: Block, blockState: NovaBlockState, data: Compound) : NetworkedTi
         if (block != null && type != null) {
             if (mode == PumpMode.REPLACE) {
                 block.blockType = REPLACEMENT_BLOCK
-                block.world.playSound(
-                    block.location,
-                    block.novaSoundGroup.placeSound,
-                    1f,
-                    Random.nextDouble(0.8, 0.95).toFloat()
-                )
+                block.novaSoundGroup.placeSound?.let { placeSound ->
+                    block.world.playSound(
+                        block.location,
+                        placeSound,
+                        1f,
+                        Random.nextDouble(0.8, 0.95).toFloat()
+                    )
+                }
             } else if (!block.isInfiniteWaterSource()) {
                 block.blockType = BlockType.AIR
             }
