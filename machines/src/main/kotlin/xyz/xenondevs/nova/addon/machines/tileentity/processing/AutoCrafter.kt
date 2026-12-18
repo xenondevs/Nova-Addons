@@ -11,6 +11,7 @@ import xyz.xenondevs.commons.provider.provider
 import xyz.xenondevs.invui.dsl.gui
 import xyz.xenondevs.invui.dsl.item
 import xyz.xenondevs.invui.dsl.window
+import xyz.xenondevs.invui.inventory.VirtualInventory
 import xyz.xenondevs.invui.inventory.event.ItemPostUpdateEvent
 import xyz.xenondevs.invui.inventory.event.ItemPreUpdateEvent
 import xyz.xenondevs.nova.addon.machines.gui.progressArrowItem
@@ -52,7 +53,7 @@ private fun getCraftingRecipe(matrix: Array<ItemStack?>, world: World): Recipe? 
 
 class AutoCrafter(pos: Block, blockState: NovaBlockState, data: Compound) : NetworkedTileEntity(pos, blockState, data) {
     
-    private val recipeInv = storedInventory("recipe", 9, ::putItemRecipe) { validateCraftingRecipe() }
+    private val recipeView by storedValue("recipe") { VirtualInventory(IntArray(9) { 1 }) }
     private val resultInv = storedInventory("result", 1, ::preventSteal)
     private val inputInv = storedInventory("input", 9, false, IntArray(9) { 1 }, ::putInputItem, ::validateCraftingIngredients)
     private val outputInv = storedInventory("output", 9, ::preventOutputInput)
@@ -89,7 +90,7 @@ class AutoCrafter(pos: Block, blockState: NovaBlockState, data: Compound) : Netw
             "i r r r . . o . e",
             "u r r r . . . . e",
         ) {
-            'r' by recipeInv
+            'r' by recipeView
             'i' by item {
                 itemProvider by GuiItems.INVENTORY_BTN.guiItemProvider
                 onClick {
@@ -110,9 +111,14 @@ class AutoCrafter(pos: Block, blockState: NovaBlockState, data: Compound) : Netw
         }
     }
     
+    init {
+        recipeView.addPreUpdateHandler(::putItemRecipe)
+        recipeView.addPostUpdateHandler { validateCraftingRecipe() }
+    }
+    
     override fun handleEnable() {
         super.handleEnable()
-        currentRecipe = getCraftingRecipe(recipeInv.items, block.world)
+        currentRecipe = getCraftingRecipe(recipeView.items, block.world)
         val input = getCraftingRecipe(inputInv.items, block.world)
         hasRecipe = currentRecipe != null && input != null && (input as Keyed).key == (currentRecipe as Keyed).key
     }
@@ -132,11 +138,11 @@ class AutoCrafter(pos: Block, blockState: NovaBlockState, data: Compound) : Netw
             return
         
         event.isCancelled = true
-        recipeInv.setItem(SELF_UPDATE_REASON, event.slot, event.newItem)
+        recipeView.setItem(SELF_UPDATE_REASON, event.slot, event.newItem)
     }
     
     private fun validateCraftingRecipe() {
-        val matrix = recipeInv.items
+        val matrix = recipeView.items
         val recipe = getCraftingRecipe(matrix, block.world)
         if (recipe != null) {
             resultInv.setItem(SELF_UPDATE_REASON, 0, recipe.result)
@@ -153,7 +159,7 @@ class AutoCrafter(pos: Block, blockState: NovaBlockState, data: Compound) : Netw
     private fun putInputItem(event: ItemPreUpdateEvent) {
         if (event.isRemove) return
         
-        val item = recipeInv.getItem(event.slot)
+        val item = recipeView.getItem(event.slot)
         if (item == null || !item.isSimilar(event.newItem)) {
             event.isCancelled = true
         }
